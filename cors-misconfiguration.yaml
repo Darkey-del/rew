@@ -1,0 +1,19 @@
+id: cors-misconfiguration-addon
+
+info:
+  name: CORS Misconfiguration - Wildcard
+  author: security-test
+  severity: medium
+  description: CORS allows any origin
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+    headers:
+      Origin: "https://evil.com"
+    matchers:
+      - type: word
+        part: header
+        words:
+          - "Access-Control-Allow-Origin: *"

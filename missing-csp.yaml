@@ -1,0 +1,18 @@
+id: missing-csp-header
+
+info:
+  name: Missing Content-Security-Policy Header
+  author: security-test
+  severity: medium
+  description: CSP header not found
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+    matchers:
+      - type: regex
+        part: header
+        regex:
+          - "Content-Security-Policy"
+        negative: true

@@ -1,0 +1,17 @@
+id: express-addon-headers
+
+info:
+  name: Express Add-on Security Headers
+  author: security-test
+  severity: low
+  description: Check security headers
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+    matchers:
+      - type: word
+        part: header
+        words:
+          - "Access-Control-Allow-Origin: *"
